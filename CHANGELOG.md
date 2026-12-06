@@ -39,7 +39,8 @@
 - **Workflows documented.** `docs/workflows.md` explains
   the CI, Release, and Dependabot automation — triggers,
   permissions, and reasoning — and is to be updated in
-  the same commit as any workflow change.
+  the same commit as any workflow change. It also lists
+  every action used, with vendor, link, and typical usage.
 
 ## 2026-10-31 — Staff review, Phase 2 (structural)
 

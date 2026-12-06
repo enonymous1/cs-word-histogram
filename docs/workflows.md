@@ -71,6 +71,32 @@ setup that no longer exists.
   grouped PRs keep everything current with two reviews a month at
   most. Nothing auto-merges; a human merges after CI passes.
 
+## Actions used
+
+Every third-party action these workflows depend on, who makes it,
+where to find it, and what it is for. Versions are the majors
+pinned in the workflow files; Dependabot proposes bumps.
+
+| Action | Vendor | Where to find it | Typical usage | Used here for |
+| --- | --- | --- | --- | --- |
+| `actions/checkout@v7` | GitHub (`actions` org) | [github.com/actions/checkout](https://github.com/actions/checkout) | First step of almost every workflow: clones the repo onto the runner at the commit that triggered the run | Checking out the code in CI and in every release job |
+| `actions/setup-dotnet@v6` | GitHub (`actions` org) | [github.com/actions/setup-dotnet](https://github.com/actions/setup-dotnet) | Installs a requested .NET SDK version on the runner and puts `dotnet` on the PATH | Installing .NET 10.0.x before build/test/publish |
+| `actions/upload-artifact@v7` | GitHub (`actions` org) | [github.com/actions/upload-artifact](https://github.com/actions/upload-artifact) | Saves files from a job so later jobs (or a human, from the run page) can download them; artifacts are run-scoped and expire | Passing each platform's published build from the publish jobs to the release job |
+| `actions/download-artifact@v8` | GitHub (`actions` org) | [github.com/actions/download-artifact](https://github.com/actions/download-artifact) | The counterpart to upload-artifact: fetches artifacts saved earlier in the same run, optionally by name pattern | Collecting all platform builds in the release job for zipping |
+| `softprops/action-gh-release@v3` | Community (`softprops`), not GitHub | [github.com/softprops/action-gh-release](https://github.com/softprops/action-gh-release) | Creates or updates a GitHub Release for a tag and attaches files to it; the common alternative is the `gh release create` CLI | Creating the release with generated notes and the platform zips attached |
+
+Notes:
+
+- The four `actions/*` actions are GitHub's own and are the
+  standard building blocks; `softprops/action-gh-release` is the
+  one community dependency, chosen because it creates the release
+  and uploads assets in a single step.
+- upload-artifact and download-artifact are a matched pair with a
+  shared artifact format, which is why Dependabot groups them (and
+  every other action) into one PR.
+- Each action's own README is the reference for its inputs; the
+  GitHub Marketplace listing for each is linked from its repo.
+
 ## Deliberately not automated
 
 - **No auto-merge** of Dependabot PRs, grouped or otherwise.
