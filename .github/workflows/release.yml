@@ -28,8 +28,8 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Build
@@ -52,8 +52,8 @@ jobs:
       matrix:
         rid: [win-x64, linux-x64, osx-arm64, osx-x64]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Publish self-contained single file
@@ -74,7 +74,7 @@ jobs:
           zip -j "word-histogram-${{ github.ref_name }}-${{ matrix.rid }}.zip" "publish/${{ matrix.rid }}/$exe"
           unzip -l "word-histogram-${{ github.ref_name }}-${{ matrix.rid }}.zip"
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: word-histogram-${{ github.ref_name }}-${{ matrix.rid }}
           path: word-histogram-${{ github.ref_name }}-${{ matrix.rid }}.zip
@@ -87,13 +87,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download all platform zips
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: word-histogram-${{ github.ref_name }}-*
           merge-multiple: true
           path: .
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           generate_release_notes: true

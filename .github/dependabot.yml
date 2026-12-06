@@ -1,10 +1,25 @@
 version: 2
 updates:
+  # Grouped on purpose: upload-artifact and download-artifact must
+  # move together (artifact format contract), and one combined PR
+  # is easier to review than one PR per action. Monthly is enough
+  # for this repo; security updates are not on this schedule.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
+  # Grouped on purpose: xunit, its Visual Studio runner, and
+  # Microsoft.NET.Test.Sdk are a compatibility trio, so they are
+  # bumped and CI-tested together in one PR.
   - package-ecosystem: nuget
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      nuget:
+        patterns:
+          - "*"
