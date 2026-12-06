@@ -10,6 +10,8 @@ Word Histogram is a small C# console app that counts words in text and
 shows the result as a bar chart. Run it interactively for the menu, or
 point it at a file from the command line and get the counts out.
 
+![Interactive menu showing the histogram bar chart for the lyrics sample](screenshots/interactive-histogram.png)
+
 ## Quick start
 
 Prerequisite: the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
@@ -72,6 +74,8 @@ from: 12
 I: 12
 ```
 
+![Batch mode counting the MLK sample, top 10](screenshots/batch-output.png)
+
 ## How counting works
 
 - Words are runs of letters or digits. Punctuation and whitespace
@@ -90,6 +94,7 @@ src/WordHistogram/         Console UI + argument parsing only
 tests/WordHistogram.Tests/ xUnit tests for the core
 sample-lyrics.txt          Demo text (the original Christmas lyrics)
 sample-mlk.txt             Demo text (the 2021 PG2 lab's speech excerpt)
+screenshots/               Real terminal captures (see screenshots/README.md)
 ```
 
 Keeping the console out of the core is the whole point of the split:

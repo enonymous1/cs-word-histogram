@@ -21,6 +21,11 @@
   prebuilt release binaries, and a new Releases section
   documents the tag flow. No release exists yet until
   the first tag is pushed.
+- **Screenshots added.** `screenshots/` now holds real
+  terminal captures — the interactive histogram bar
+  chart (embedded in the README after the intro) and a
+  batch-mode run (embedded under Sample output) — with
+  capture commands documented in `screenshots/README.md`.
 
 ## 2026-10-31 — Staff review, Phase 2 (structural)
 
