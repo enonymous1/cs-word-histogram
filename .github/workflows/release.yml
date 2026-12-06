@@ -99,3 +99,6 @@ jobs:
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
           files: word-histogram-${{ github.ref_name }}-*.zip
+          # An empty release is a failed release: if the zip glob
+          # matches nothing, fail instead of publishing without assets.
+          fail_on_unmatched_files: true

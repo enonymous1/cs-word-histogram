@@ -19,8 +19,18 @@
   workflow file is present in the tagged commit.
 - README updated: Installation now mentions the
   prebuilt release binaries, and a new Releases section
-  documents the tag flow. No release exists yet until
-  the first tag is pushed.
+  documents the tag flow. First exercised by the
+  `v1.0.0-rc.1` prerelease on 2026-10-31.
+- **Dependencies bumped (2026-12-06).** GitHub Actions
+  moved to their Node 24 majors (checkout v7,
+  setup-dotnet v6, upload-artifact v7,
+  download-artifact v8, softprops/action-gh-release v3)
+  and the test trio to Microsoft.NET.Test.Sdk 18.12.0,
+  xunit 2.9.3, and xunit.runner.visualstudio 4.0.2.
+  Dependabot now groups each ecosystem into one monthly
+  PR instead of one PR per dependency per week. The
+  release step also fails if no platform zips match,
+  instead of publishing an empty release.
 - **Screenshots added.** `screenshots/` now holds real
   terminal captures — the interactive histogram bar
   chart (embedded in the README after the intro) and a

@@ -141,8 +141,7 @@ try it with inline text:
 ./word-histogram --text "We wish you a merry Christmas" --top 5
 ```
 
-No release exists until the first tag is pushed, and no
-version is bumped in code for a release: the tag name
+No version is bumped in code for a release: the tag name
 is the version.
 
 ## Non-goals
