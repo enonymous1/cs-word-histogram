@@ -95,6 +95,7 @@ tests/WordHistogram.Tests/ xUnit tests for the core
 sample-lyrics.txt          Demo text (the original Christmas lyrics)
 sample-mlk.txt             Demo text (the 2021 PG2 lab's speech excerpt)
 screenshots/               Real terminal captures (see screenshots/README.md)
+docs/workflows.md          What automation runs, when, and why
 ```
 
 Keeping the console out of the core is the whole point of the split:

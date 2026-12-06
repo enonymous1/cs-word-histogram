@@ -36,6 +36,10 @@
   chart (embedded in the README after the intro) and a
   batch-mode run (embedded under Sample output) — with
   capture commands documented in `screenshots/README.md`.
+- **Workflows documented.** `docs/workflows.md` explains
+  the CI, Release, and Dependabot automation — triggers,
+  permissions, and reasoning — and is to be updated in
+  the same commit as any workflow change.
 
 ## 2026-10-31 — Staff review, Phase 2 (structural)
 
